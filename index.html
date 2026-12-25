@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MintMarket | ระบบจัดการร้านค้าออนไลน์</title>
+<style>
+:root{--mint:#d9f3e8;--mint2:#bce8d7;--teal:#247c70;--teal2:#17665d;--ink:#203b38;--muted:#78908b;--bg:#f4faf7;--white:#fff;--line:#e5efea;--coral:#f3a18b;--shadow:0 8px 28px #235d4b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.app{display:flex;min-height:100vh}.sidebar{width:250px;background:#fff;border-right:1px solid var(--line);padding:25px 17px;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 28px;font-weight:800;font-size:20px}.logo{width:40px;height:40px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:22px}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1.4px}.nav-label{font-size:10px;color:#9aada7;font-weight:800;letter-spacing:1.4px;padding:12px 12px 8px}.nav button{width:100%;text-align:left;background:transparent;color:#718781;padding:12px 13px;border-radius:12px;margin:2px 0;font-weight:650;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:var(--mint);color:var(--teal2)}.nav .ico{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;background:#f0faf5;border-radius:16px;padding:14px;font-size:12px;color:var(--muted)}.side-bottom strong{display:block;color:var(--teal);margin-bottom:4px}.main{margin-left:250px;width:calc(100% - 250px);padding:28px 34px 50px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}.crumb{font-size:12px;color:var(--muted)}h1{font-size:25px;margin:4px 0;font-weight:800}.top-actions{display:flex;align-items:center;gap:12px}.date{font-size:12px;color:var(--muted);background:white;padding:10px 13px;border-radius:10px}.avatar{width:39px;height:39px;border-radius:50%;background:#fce2d8;display:grid;place-items:center;font-weight:800;color:#9b5e4b}.mobile-menu{display:none;background:white;border-radius:10px;padding:9px}.page{display:none}.page.active{display:block}.welcome{background:linear-gradient(110deg,#d9f3e8,#eaf8f1 65%,#fce8df);border-radius:20px;padding:25px 28px;display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;overflow:hidden}.welcome h2{margin:0 0 7px;font-size:21px}.welcome p{margin:0;color:#648078;font-size:13px}.welcome .art{font-size:56px;opacity:.9;padding-right:20px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}.stat,.panel,.table-wrap{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:18px}.stat-head{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:34px;height:34px;background:var(--mint);border-radius:11px;display:grid;place-items:center;font-size:17px}.stat strong{display:block;font-size:24px;margin:13px 0 4px}.trend{font-size:11px;color:var(--teal)}.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:17px}.panel{padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel h3{margin:0;font-size:15px}.sub{font-size:11px;color:var(--muted)}.bars{height:190px;display:flex;align-items:end;gap:13px;padding:12px 4px 0;border-bottom:1px solid var(--line)}.bar-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px}.bar{width:min(30px,70%);background:linear-gradient(#9bd9c1,#3c9c86);border-radius:7px 7px 2px 2px;min-height:8px}.bar-col small{font-size:10px;color:var(--muted)}.product-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #f0f4f1}.product-row:last-child{border:0}.thumb{width:42px;height:42px;background:#eff8f3;border-radius:12px;display:grid;place-items:center;font-size:22px}.product-row strong{font-size:12px;display:block}.product-row small{font-size:10px;color:var(--muted)}.product-row b{margin-left:auto;font-size:12px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:5px 0 18px;gap:12px}.section-head h2{font-size:20px;margin:0}.btn{padding:10px 15px;border-radius:10px;background:var(--teal);color:white;font-weight:700;font-size:12px}.btn:hover{background:var(--teal2)}.btn.light{background:var(--mint);color:var(--teal2)}.btn.danger{background:#fff0ed;color:#b85f4c}.toolbar{display:flex;gap:9px;margin-bottom:14px;flex-wrap:wrap}.field{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;color:var(--ink);outline:none;min-width:0}.field:focus{border-color:#82cbb1}.search{flex:1;min-width:170px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid #edf3ef;font-size:12px}th{color:#91a49d;font-size:10px;letter-spacing:.5px;background:#fbfdfc}td{color:#4e6962}td strong{color:var(--ink)}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#e6f6ee;color:#32816b;font-size:10px}.pill.low{background:#fff1e9;color:#bd7951}.actions{display:flex;gap:6px}.mini{background:#f0f8f4;color:var(--teal);padding:6px 9px;border-radius:7px;font-size:11px}.mini.del{background:#fff0ed;color:#b85f4c}.empty{text-align:center;padding:35px;color:var(--muted)}.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.category-card{padding:18px;background:white;border:1px solid var(--line);border-radius:15px}.category-card .emoji{font-size:25px}.category-card strong{display:block;margin:9px 0 3px}.category-card small{color:var(--muted)}.report-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:17px}.report-summary .stat strong{font-size:20px}.modal{position:fixed;inset:0;background:#163b34a8;display:none;place-items:center;padding:18px;z-index:20}.modal.show{display:grid}.dialog{background:white;width:min(440px,100%);padding:23px;border-radius:18px;box-shadow:0 20px 70px #0002}.dialog h3{margin:0 0 17px}.formgrid{display:grid;gap:11px}.formgrid label{font-size:11px;color:var(--muted);display:grid;gap:5px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;bottom:22px;right:22px;background:#205e53;color:white;padding:12px 18px;border-radius:11px;display:none;z-index:30;font-size:13px}.toast.show{display:block}
+@media(max-width:950px){.sidebar{width:220px}.main{margin-left:220px;width:calc(100% - 220px);padding:24px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.sidebar{transform:translateX(-100%);transition:.25s;width:260px;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.main{margin:0;width:100%;padding:18px 15px 35px}.mobile-menu{display:block}.topbar{margin-bottom:20px}.date{display:none}.welcome{padding:20px}.welcome .art{font-size:40px;padding:0}.welcome h2{font-size:17px}.stats{gap:10px}.stat{padding:13px}.stat strong{font-size:20px}.grid2{grid-template-columns:1fr}.cards3{grid-template-columns:repeat(2,1fr)}.report-summary{grid-template-columns:1fr}.section-head h2{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">🦆</div><div>MintMarket<small>SMART SHOP SYSTEM</small></div></div>
+ <div class="nav-label">เมนูหลัก</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span> Dashboard</button>
+  <button data-page="products"><span class="ico">▣</span> จัดการสินค้า</button>
+  <button data-page="categories"><span class="ico">◫</span> หมวดหมู่</button>
+  <button data-page="sales"><span class="ico">🧾</span> บันทึกการขาย</button>
+  <button data-page="reports"><span class="ico">▤</span> รายงานยอดขาย</button>
+  <button data-page="members"><span class="ico">♙</span> ระบบสมาชิก</button>
+ </nav>
+ <div class="side-bottom"><strong>🌱 เติบโตไปด้วยกัน</strong>จัดการร้านค้าของคุณได้ง่าย ๆ ในที่เดียว</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menuBtn">☰</button><div><div class="crumb">หน้าหลัก / <span id="crumb">Dashboard</span></div><h1 id="pageTitle">Dashboard</h1></div></div><div class="top-actions"><div class="date" id="today"></div><div class="avatar">M</div></div></header>
+
+ <section class="page active" id="dashboard">
+  <div class="welcome"><div><h2>สวัสดี, ยินดีต้อนรับสู่ MintMarket 🌿</h2><p>ภาพรวมร้านค้าของคุณ พร้อมเริ่มต้นวันใหม่แล้วหรือยัง?</p></div><div class="art">🛍️</div></div>
+  <div class="stats">
+   <div class="stat"><div class="stat-head">ยอดขายทั้งหมด <span class="stat-icon">💰</span></div><strong id="totalRevenue">฿0</strong><div class="trend">↑ สรุปจากรายการขายทั้งหมด</div></div>
+   <div class="stat"><div class="stat-head">คำสั่งซื้อ <span class="stat-icon">🧾</span></div><strong id="totalOrders">0</strong><div class="trend">รายการขายที่บันทึกไว้</div></div>
+   <div class="stat"><div class="stat-head">สินค้าทั้งหมด <span class="stat-icon">📦</span></div><strong id="totalProducts">0</strong><div class="trend">รายการสินค้าในร้าน</div></div>
+   <div class="stat"><div class="stat-head">สมาชิก <span class="stat-icon">👥</span></div><strong id="totalMembers">0</strong><div class="trend">สมาชิกในระบบ</div></div>
+  </div>
+  <div class="grid2">
+   <div class="panel"><div class="panel-head"><h3>ภาพรวมยอดขาย</h3><span class="sub">ตัวอย่าง 7 วันล่าสุด</span></div><div class="bars" id="salesBars"></div></div>
+   <div class="panel"><div class="panel-head"><h3>สินค้าในร้าน</h3><span class="sub">รายการล่าสุด</span></div><div id="topProducts"></div></div>
+  </div>
+ </section>
+
+ <section class="page" id="products">
+  <div class="section-head"><h2>จัดการสินค้า</h2><button class="btn" onclick="openProduct()">＋ เพิ่มสินค้า</button></div>
+  <div class="toolbar"><input class="field search" id="productSearch" placeholder="ค้นหาชื่อสินค้า..."><select class="field" id="productFilter"><option value="">ทุกหมวดหมู่</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>สินค้า</th><th>หมวดหมู่</th><th>ราคา</th><th>คงเหลือ</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="productRows"></tbody></table></div>
+ </section>
+
+ <section class="page" id="categories">
+  <div class="section-head"><h2>หมวดหมู่สินค้า</h2><button class="btn" onclick="addCategory()">＋ เพิ่มหมวดหมู่</button></div>
+  <div class="cards3" id="categoryCards"></div>
+ </section>
+
+ <section class="page" id="sales">
+  <div class="section-head"><h2>บันทึกการขาย</h2><button class="btn" onclick="openSale()">＋ บันทึกการขาย</button></div>
+  <div class="toolbar"><input class="field search" id="saleSearch" placeholder="ค้นหาเลขที่รายการหรือสินค้า..."></div>
+  <div class="table-wrap"><table><thead><tr><th>เลขที่รายการ</th><th>วันที่</th><th>สินค้า</th><th>จำนวน</th><th>ยอดรวม</th><th>สถานะ</th></tr></thead><tbody id="saleRows"></tbody></table></div>
+ </section>
+
+ <section class="page" id="reports">
+  <div class="section-head"><h2>รายงานยอดขาย</h2><button class="btn light" onclick="window.print()">⤓ พิมพ์รายงาน</button></div>
+  <div class="report-summary"><div class="stat"><div class="stat-head">ยอดขายรวม</div><strong id="reportRevenue">฿0</strong><span class="sub">ยอดขายสะสม</span></div><div class="stat"><div class="stat-head">จำนวนรายการ</div><strong id="reportOrders">0</strong><span class="sub">รายการที่บันทึก</span></div><div class="stat"><div class="stat-head">จำนวนชิ้นที่ขาย</div><strong id="reportUnits">0</strong><span class="sub">รวมทุกสินค้า</span></div></div>
+  <div class="panel"><div class="panel-head"><h3>สรุปรายการขาย</h3><span class="sub">ข้อมูลทั้งหมด</span></div><div class="table-wrap" style="border:0;box-shadow:none"><table><thead><tr><th>สินค้า</th><th>จำนวนขาย</th><th>ยอดขาย</th></tr></thead><tbody id="reportRows"></tbody></table></div></div>
+ </section>
+
+ <section class="page" id="members">
+  <div class="section-head"><h2>ระบบสมาชิก</h2><button class="btn" onclick="openMember()">＋ เพิ่มสมาชิก</button></div>
+  <div class="toolbar"><input class="field search" id="memberSearch" placeholder="ค้นหาชื่อหรืออีเมล..."></div>
+  <div class="table-wrap"><table><thead><tr><th>ชื่อสมาชิก</th><th>อีเมล</th><th>เบอร์โทร</th><th>วันที่สมัคร</th><th>จัดการ</th></tr></thead><tbody id="memberRows"></tbody></table></div>
+ </section>
+</main>
+</div>
+
+<div class="modal" id="modal"><div class="dialog"><h3 id="modalTitle">เพิ่มข้อมูล</h3><div class="formgrid" id="modalFields"></div><div class="dialog-actions"><button class="btn light" onclick="closeModal()">ยกเลิก</button><button class="btn" id="saveBtn">บันทึกข้อมูล</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const seed={
+ categories:[{id:1,name:'เสื้อผ้า',emoji:'👕'},{id:2,name:'เครื่องประดับ',emoji:'💍'},{id:3,name:'ของใช้',emoji:'🧺'}],
+ products:[{id:1,name:'เสื้อยืดมินิมอล',category:'เสื้อผ้า',price:250,stock:24,emoji:'👕'},{id:2,name:'กระเป๋าผ้าแคนวาส',category:'ของใช้',price:190,stock:12,emoji:'👜'},{id:3,name:'สร้อยลูกปัดพาสเทล',category:'เครื่องประดับ',price:120,stock:3,emoji:'📿'}],
+ sales:[{id:1001,date:new Date().toISOString().slice(0,10),product:'เสื้อยืดมินิมอล',qty:2,total:500},{id:1002,date:new Date().toISOString().slice(0,10),product:'กระเป๋าผ้าแคนวาส',qty:1,total:190}],
+ members:[{id:1,name:'มินตรา ใจดี',email:'mint@example.com',phone:'0812345678',date:'2026-12-01'},{id:2,name:'พิมพ์ชนก สดใส',email:'pim@example.com',phone:'0898765432',date:'2026-12-05'}]
+};
+let db=JSON.parse(localStorage.getItem('mintmarket-data')||'null')||seed;
+let saveAction=()=>{};
+const money=n=>'฿'+Number(n||0).toLocaleString('th-TH');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){localStorage.setItem('mintmarket-data',JSON.stringify(db));render();toast('บันทึกข้อมูลเรียบร้อยแล้ว')}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let labels={dashboard:'Dashboard',products:'จัดการสินค้า',categories:'หมวดหมู่',sales:'บันทึกการขาย',reports:'รายงานยอดขาย',members:'ระบบสมาชิก'};document.getElementById('pageTitle').textContent=labels[page];document.getElementById('crumb').textContent=labels[page];document.getElementById('sidebar').classList.remove('open')}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.getElementById('today').textContent=new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
+function render(){
+ let revenue=db.sales.reduce((s,x)=>s+Number(x.total),0),units=db.sales.reduce((s,x)=>s+Number(x.qty),0);
+ totalRevenue.textContent=money(revenue);totalOrders.textContent=db.sales.length;totalProducts.textContent=db.products.length;totalMembers.textContent=db.members.length;
+ reportRevenue.textContent=money(revenue);reportOrders.textContent=db.sales.length;reportUnits.textContent=units;
+ let vals=Array.from({length:7},(_,i)=>db.sales.filter(s=>s.date===new Date(Date.now()-(6-i)*86400000).toISOString().slice(0,10)).reduce((a,s)=>a+s.total,0));let max=Math.max(...vals,1);
+ salesBars.innerHTML=vals.map((v,i)=>`<div class="bar-col"><div class="bar" style="height:${Math.max(5,v/max*145)}px" title="${money(v)}"></div><small>${['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'][i]}</small></div>`).join('');
+ topProducts.innerHTML=db.products.slice(0,4).map(p=>`<div class="product-row"><div class="thumb">${esc(p.emoji||'📦')}</div><div><strong>${esc(p.name)}</strong><small>คงเหลือ ${p.stock} ชิ้น</small></div><b>${money(p.price)}</b></div>`).join('')||'<div class="empty">ยังไม่มีสินค้า</div>';
+ productFilter.innerHTML='<option value="">ทุกหมวดหมู่</option>'+db.categories.map(c=>`<option>${esc(c.name)}</option>`).join('');
+ drawProducts();drawCategories();drawSales();drawMembers();drawReport();
+}
+function drawProducts(){let q=(productSearch.value||'').toLowerCase(),f=productFilter.value;let arr=db.products.filter(p=>p.name.toLowerCase().includes(q)&&(!f||p.category===f));productRows.innerHTML=arr.map(p=>`<tr><td><strong>${esc(p.emoji||'📦')} ${esc(p.name)}</strong></td><td>${esc(p.category)}</td><td>${money(p.price)}</td><td>${p.stock}</td><td><span class="pill ${p.stock<5?'low':''}">${p.stock<5?'ใกล้หมด':'พร้อมขาย'}</span></td><td><div class="actions"><button class="mini" onclick="editProduct(${p.id})">แก้ไข</button><button class="mini del" onclick="removeItem('products',${p.id})">ลบ</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">ไม่พบสินค้า</td></tr>'}
+function drawCategories(){categoryCards.innerHTML=db.categories.map(c=>`<div class="category-card"><div class="emoji">${esc(c.emoji)}</div><strong>${esc(c.name)}</strong><small>${db.products.filter(p=>p.category===c.name).length} รายการสินค้า</small><div style="margin-top:12px"><button class="mini del" onclick="removeCategory(${c.id})">ลบหมวดหมู่</button></div></div>`).join('')||'<div class="empty">ยังไม่มีหมวดหมู่</div>'}
+function drawSales(){let q=(saleSearch.value||'').toLowerCase();saleRows.innerHTML=db.sales.filter(s=>(s.product+' '+s.id).toLowerCase().includes(q)).slice().reverse().map(s=>`<tr><td><strong>#${s.id}</strong></td><td>${esc(s.date)}</td><td>${esc(s.product)}</td><td>${s.qty}</td><td><strong>${money(s.total)}</strong></td><td><span class="pill">สำเร็จ</span></td></tr>`).join('')||'<tr><td colspan="6" class="empty">ยังไม่มีรายการขาย</td></tr>'}
+function drawMembers(){let q=(memberSearch.value||'').toLowerCase();memberRows.innerHTML=db.members.filter(m=>(m.name+' '+m.email).toLowerCase().includes(q)).map(m=>`<tr><td><strong>${esc(m.name)}</strong></td><td>${esc(m.email)}</td><td>${esc(m.phone)}</td><td>${esc(m.date)}</td><td><button class="mini del" onclick="removeItem('members',${m.id})">ลบ</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">ยังไม่มีสมาชิก</td></tr>'}
+function drawReport(){let agg={};db.sales.forEach(s=>{agg[s.product]??={qty:0,total:0};agg[s.product].qty+=Number(s.qty);agg[s.product].total+=Number(s.total)});reportRows.innerHTML=Object.entries(agg).map(([n,v])=>`<tr><td><strong>${esc(n)}</strong></td><td>${v.qty}</td><td>${money(v.total)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">ยังไม่มีข้อมูล</td></tr>'}
+function openModal(title,fields,action){modalTitle.textContent=title;modalFields.innerHTML=fields;saveAction=action;modal.classList.add('show')}
+function closeModal(){modal.classList.remove('show')}
+saveBtn.onclick=()=>{if(saveAction())closeModal()};
+function input(label,id,value='',type='text',extra=''){return `<label>${label}<input class="field" id="${id}" type="${type}" value="${esc(value)}" ${extra} required></label>`}
+function selectField(label,id,options,value){return `<label>${label}<select class="field" id="${id}">${options.map(x=>`<option ${x===value?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`}
+function openProduct(p=null){let cats=db.categories.map(c=>c.name);if(!cats.length){toast('กรุณาเพิ่มหมวดหมู่ก่อน');return}openModal(p?'แก้ไขสินค้า':'เพิ่มสินค้า',input('ชื่อสินค้า','pname',p?.name||'')+selectField('หมวดหมู่','pcat',cats,p?.category||cats[0])+input('ราคา (บาท)','pprice',p?.price||'','number','min="0"')+input('จำนวนคงเหลือ','pstock',p?.stock??'','number','min="0"')+input('อีโมจิสินค้า','pemoji',p?.emoji||'📦'),()=>{let name=pname.value.trim(),price=Number(pprice.value),stock=Number(pstock.value);if(!name||price<0||stock<0)return false;if(p)Object.assign(p,{name,category:pcat.value,price,stock,emoji:pemoji.value});else db.products.push({id:Date.now(),name,category:pcat.value,price,stock,emoji:pemoji.value});persist();return true})}
+function editProduct(id){openProduct(db.products.find(p=>p.id===id))}
+function addCategory(){openModal('เพิ่มหมวดหมู่',input('ชื่อหมวดหมู่','cname')+input('อีโมจิ','cemoji','🛍️'),()=>{let name=cname.value.trim();if(!name)return false;if(db.categories.some(c=>c.name===name)){toast('มีหมวดหมู่นี้แล้ว');return false}db.categories.push({id:Date.now(),name,emoji:cemoji.value});persist();return true})}
+function removeCategory(id){let c=db.categories.find(x=>x.id===id);if(db.products.some(p=>p.category===c.name)){toast('ย้ายสินค้าหมวดนี้ก่อนลบ');return}if(confirm('ยืนยันลบหมวดหมู่นี้?')){db.categories=db.categories.filter(x=>x.id!==id);persist()}}
+function openSale(){if(!db.products.length){toast('กรุณาเพิ่มสินค้าก่อน');return}let names=db.products.map(p=>p.name);openModal('บันทึกการขาย',selectField('สินค้า','sproduct',names,names[0])+input('จำนวน','sqty','1','number','min="1"'),()=>{let p=db.products.find(x=>x.name===sproduct.value),qty=Number(sqty.value);if(!qty||qty<1||qty>p.stock){toast('จำนวนสินค้าไม่ถูกต้องหรือสินค้าไม่พอ');return false}p.stock-=qty;db.sales.push({id:Date.now(),date:new Date().toISOString().slice(0,10),product:p.name,qty,total:p.price*qty});persist();return true})}
+function openMember(){openModal('เพิ่มสมาชิก',input('ชื่อสมาชิก','mname')+input('อีเมล','memail','','email')+input('เบอร์โทร','mphone'),()=>{if(!mname.value.trim()||!memail.value.trim())return false;db.members.push({id:Date.now(),name:mname.value,email:memail.value,phone:mphone.value,date:new Date().toISOString().slice(0,10)});persist();return true})}
+function removeItem(key,id){if(confirm('ยืนยันลบรายการนี้?')){db[key]=db[key].filter(x=>x.id!==id);persist()}}
+productSearch.oninput=drawProducts;productFilter.onchange=drawProducts;saleSearch.oninput=drawSales;memberSearch.oninput=drawMembers;
+render();
+</script>
+</body></html>
